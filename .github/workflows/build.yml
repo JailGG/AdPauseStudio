@@ -15,6 +15,7 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest, macos-15-intel, ubuntu-22.04]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     env:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: utf-8
@@ -22,9 +23,9 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -41,6 +42,7 @@ jobs:
         run: python build.py
 
       - name: Проверка собранного приложения
+        timeout-minutes: 5
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
@@ -51,7 +53,7 @@ jobs:
           esac
           cat selfcheck.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: AdPauseStudio-${{ matrix.os }}
           path: |
@@ -64,7 +66,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           path: artifacts
           merge-multiple: true
