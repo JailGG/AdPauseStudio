@@ -545,13 +545,17 @@ def main():
         import subprocess
         ffv = subprocess.run([core.ffmpeg_exe(), "-version"], capture_output=True, text=True).stdout.splitlines()[:1]
         msg = f"ffmpeg: {ffv} | yt-dlp: {ytd} | данные: {w.dirs['output'].parent}"
-        print(msg)
         Path("selfcheck.txt").write_text(msg, encoding="utf-8")   # у windowed-сборки нет консоли
+        try:
+            print(msg)
+        except Exception:             # консоль Windows (cp1252) не умеет кириллицу
+            pass
         if "--shot" in sys.argv:      # скриншот окна для проверки дизайна
             w.show()
             app.processEvents()
             w.grab().save(sys.argv[sys.argv.index("--shot") + 1])
-        return
+        sys.stdout.flush()
+        os._exit(0)                   # жёсткий выход: фоновые потоки Qt не должны держать процесс
     w.show()
     sys.exit(app.exec())
 
