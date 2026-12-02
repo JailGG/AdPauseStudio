@@ -1,0 +1,3 @@
+PySide6>=6.6
+yt-dlp
+imageio-ffmpeg
